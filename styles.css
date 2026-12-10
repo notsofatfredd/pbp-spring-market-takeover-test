@@ -6299,11 +6299,7 @@ section.hero .hero-copy h1 {
 }
 
 .event-campaign-section {
-  --event-background: #ffd8c8;
-  --event-ink: #38201f;
-  --event-accent: #ed3974;
-  --event-secondary: #087c95;
-  --event-highlight: #f6a41b;
+  /* Colours come from the active event's theme (event-config.js), set on :root by app.js. */
   position: relative;
   isolation: isolate;
   padding-block: clamp(92px, 11vw, 156px);
@@ -6799,7 +6795,7 @@ section.hero .hero-copy h1 {
 
 .event-campaign-script {
   margin: 0 0 1px;
-  color: #d9255e;
+  color: var(--event-accent);
   font-family: "Campaign Script", "Segoe Script", "Brush Script MT", cursive;
   font-size: clamp(30px, 3.5vw, 48px);
   font-weight: 400;
@@ -8502,6 +8498,17 @@ body.event-mode main > section:not(.hero) {
   border-top: 1px solid color-mix(in srgb, var(--event-ink) 12%, transparent);
 }
 
+body.event-mode main > section:not(.hero):not(.events-section)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .075;
+  background-image: url('images/events/festive-season-scene.webp');
+  background-position: center;
+  background-size: cover;
+}
+
 body.event-mode :is(.featured-stores-section, .today-section, .social-section, .visit-section, .legal-section) > * {
   position: relative;
   z-index: 1;
@@ -8937,4 +8944,184 @@ body.roadhouse-open .quick-dock {
   .roadhouse-preview-panel {
     transition: none;
   }
+}
+
+
+/* Night hero tone (theme.heroTone = "night"): the takeover hero sits on a night scene.
+   Used by the Festive Season 2026/27 event; any future event can opt in from event-config.js. */
+body.event-mode.event-hero-night .hero {
+  background: var(--event-hero-background);
+  color: var(--event-hero-ink);
+}
+
+body.event-mode.event-hero-night .event-takeover-artwork::after {
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--event-hero-background) 94%, transparent) 0 30%, color-mix(in srgb, var(--event-hero-background) 62%, transparent) 50%, color-mix(in srgb, var(--event-hero-background) 0%, transparent) 78%),
+    linear-gradient(0deg, var(--event-background) 0, color-mix(in srgb, var(--event-hero-background) 0%, transparent) 14%);
+}
+
+body.event-mode.event-hero-night :is(.event-takeover-brand, .event-takeover-intro) {
+  color: var(--event-hero-ink);
+}
+
+body.event-mode.event-hero-night .event-takeover-kicker {
+  color: var(--event-highlight);
+}
+
+body.event-mode.event-hero-night .event-takeover h1 {
+  max-width: none;
+  color: var(--event-hero-ink);
+  font-size: clamp(72px, 8.2vw, 132px);
+  text-shadow: 0 5px 0 var(--event-accent), 0 0 42px color-mix(in srgb, var(--event-highlight) 45%, transparent);
+}
+
+body.event-mode.event-hero-night .event-takeover h1 span:last-child {
+  color: var(--event-highlight);
+}
+
+body.event-mode.event-hero-night .event-takeover-facts span,
+body.event-mode.event-hero-night .event-secondary-action {
+  color: var(--event-hero-ink);
+  background: color-mix(in srgb, var(--event-hero-ink) 10%, transparent);
+  border-color: color-mix(in srgb, var(--event-hero-ink) 26%, transparent);
+  box-shadow: none;
+  backdrop-filter: blur(10px);
+}
+
+body.event-mode.event-hero-night .event-takeover-facts svg {
+  color: var(--event-highlight);
+}
+
+body.event-mode.event-hero-night .event-takeover-brand img {
+  padding: 4px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+body.event-mode.event-hero-night.event-countdown-on .event-countdown {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 0 0 22px;
+  padding: 12px 18px;
+  border: 1px solid color-mix(in srgb, var(--event-highlight) 50%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--event-hero-background) 70%, transparent);
+  color: var(--event-hero-ink);
+}
+
+body.event-mode.event-hero-night.event-countdown-on .event-countdown-label {
+  color: var(--event-highlight);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+body.event-mode.event-hero-night .hero::after,
+body.event-mode.event-hero-night .texture-screen {
+  display: none;
+}
+
+body.event-mode.event-hero-night.event-countdown-on #event-countdown {
+  color: var(--event-hero-ink);
+  font-size: clamp(26px, 2.6vw, 38px);
+  font-variant-numeric: tabular-nums;
+}
+
+body.event-mode.event-hero-night.event-countdown-on .event-countdown small {
+  display: none;
+}
+
+/* Events section on the night scene */
+body.event-mode.event-hero-night .event-campaign-section {
+  background: var(--event-hero-background);
+  color: var(--event-hero-ink);
+}
+
+body.event-mode.event-hero-night .event-campaign-section::after {
+  background:
+    radial-gradient(ellipse at center, color-mix(in srgb, var(--event-hero-background) 82%, transparent) 0 30%, color-mix(in srgb, var(--event-hero-background) 46%, transparent) 52%, transparent 74%);
+}
+
+body.event-mode.event-hero-night .event-campaign-script {
+  color: var(--event-highlight);
+}
+
+body.event-mode.event-hero-night :is(.event-campaign-venue, .event-campaign-native h2) {
+  color: var(--event-hero-ink);
+  -webkit-text-stroke: 0;
+  text-shadow: 0 0.05em 0 var(--event-accent), 0 0 0.4em color-mix(in srgb, var(--event-highlight) 40%, transparent);
+}
+
+body.event-mode.event-hero-night .event-campaign-native h2 span:last-child {
+  color: var(--event-highlight);
+}
+
+body.event-mode.event-hero-night .event-campaign-description {
+  color: var(--event-hero-ink);
+}
+
+body.event-mode.event-hero-night .event-campaign-facts > span,
+body.event-mode.event-hero-night .event-campaign-actions a + a {
+  color: var(--event-hero-ink);
+  background: color-mix(in srgb, var(--event-hero-ink) 12%, transparent);
+  border-color: color-mix(in srgb, var(--event-hero-ink) 28%, transparent);
+  box-shadow: none;
+}
+
+body.event-mode.event-hero-night .event-campaign-facts svg {
+  color: var(--event-highlight);
+}
+
+body.event-mode.event-hero-night .event-campaign-note {
+  padding: 10px 16px;
+  color: var(--event-hero-ink);
+  background: color-mix(in srgb, var(--event-hero-background) 70%, transparent);
+  border: 0;
+  border-left: 3px solid var(--event-highlight);
+  border-radius: 10px;
+}
+
+body.event-mode.event-hero-night .event-campaign-actions a:first-child {
+  color: #fff;
+  background: var(--event-accent);
+  border-color: var(--event-accent);
+}
+
+@media (max-width: 700px) {
+  body.event-mode.event-hero-night .event-takeover-artwork::after {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--event-hero-background) 0%, transparent) 0 30%, color-mix(in srgb, var(--event-hero-background) 88%, transparent) 60% 100%);
+  }
+
+  body.event-mode.event-hero-night .event-takeover h1 {
+    font-size: 44px;
+    text-shadow: 0 3px 0 var(--event-accent), 0 0 26px color-mix(in srgb, var(--event-highlight) 45%, transparent);
+  }
+
+  body.event-mode.event-hero-night.event-countdown-on .event-countdown {
+    margin: 16px 0 0;
+  }
+
+  body.event-mode.event-hero-night.event-countdown-on .event-takeover-facts {
+    display: none;
+  }
+
+  body.event-mode .event-campaign-venue {
+    font-size: clamp(24px, 8.4vw, 36px);
+  }
+
+  body.event-mode .event-campaign-native h2 {
+    font-size: clamp(40px, 13vw, 64px);
+  }
+
+  body.event-mode .event-campaign-native h2 span {
+    white-space: normal;
+  }
+}
+
+/* Festive: the countdown only shows during the countdown phase. */
+body.event-mode.event-hero-night:not(.event-countdown-on) .event-countdown {
+  display: none !important;
 }

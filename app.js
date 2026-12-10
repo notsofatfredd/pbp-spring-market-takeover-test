@@ -168,13 +168,35 @@ function eventCampaignIsLive(config, now = Date.now()) {
 
 function initEventCampaign() {
   const section = document.getElementById('events');
-  const config = window.EVENT_CAMPAIGN;
+  const baseConfig = window.EVENT_CAMPAIGN;
   const eventLinks = document.querySelectorAll('[data-event-link]');
   if (!section) return;
 
-  const now = Date.now();
+  const previewState = baseConfig?.previewEnabled
+    ? new URLSearchParams(window.location.search).get('event-preview') || 'active'
+    : null;
+  const previewTimestamp = previewState === 'active'
+    ? Date.parse(baseConfig.previewActiveAt)
+    : previewState === 'expired'
+      ? Date.parse(baseConfig.previewExpiredAt)
+      : previewState && baseConfig.previewStates?.[previewState]
+        ? Date.parse(baseConfig.previewStates[previewState])
+        : null;
+  const now = Number.isFinite(previewTimestamp) ? previewTimestamp : Date.now();
+  /* Phase wording: each phase overrides the base copy from its startsAt onward. */
+  const config = (baseConfig?.phases || [])
+    .filter((phase) => Number.isFinite(Date.parse(phase.startsAt)) && now >= Date.parse(phase.startsAt))
+    .reduce((merged, phase) => ({
+      ...merged,
+      ...phase,
+      takeover: { ...(merged.takeover || {}), ...(phase.takeover || {}) },
+    }), baseConfig ? { ...baseConfig } : baseConfig);
+  if (config) {
+    config.startsAt = baseConfig.startsAt;
+  }
   const isLive = eventCampaignIsLive(config, now);
   document.body.classList.toggle('event-mode', isLive);
+  if (!isLive) document.body.classList.remove('event-hero-night', 'event-countdown-on');
   section.hidden = !isLive;
   eventLinks.forEach((link) => {
     link.hidden = !isLive;
@@ -280,7 +302,12 @@ function initEventCampaign() {
   if (takeoverDirections && config.directionsUrl) takeoverDirections.href = config.directionsUrl;
 
   const theme = config.theme || {};
+  document.body.classList.toggle('event-hero-night', theme.heroTone === 'night');
+  document.body.classList.toggle('event-countdown-on', Boolean(config.showCountdown));
+  setSelectorText('.event-countdown-label', config.countdownLabel);
   Object.entries({
+    '--event-hero-background': theme.heroBackground,
+    '--event-hero-ink': theme.heroInk,
     '--event-background': theme.background,
     '--event-ink': theme.ink,
     '--event-accent': theme.accent,
@@ -291,6 +318,7 @@ function initEventCampaign() {
   });
 
   const countdown = document.getElementById('event-countdown');
+  const simulatedOffset = Number.isFinite(previewTimestamp) ? previewTimestamp - Date.now() : 0;
   if (config.previewMode === true) {
     const countdownLabel = document.querySelector('.event-countdown-label');
     const countdownNote = countdown?.parentElement?.querySelector('small');
@@ -301,9 +329,9 @@ function initEventCampaign() {
   const updateCountdown = () => {
     if (!countdown || config.previewMode === true) return;
     const eventTime = Date.parse(config.eventAt || config.startsAt);
-    const remaining = Math.max(0, eventTime - Date.now());
+    const remaining = Math.max(0, eventTime - (Date.now() + simulatedOffset));
     if (remaining === 0) {
-      countdown.textContent = 'Event day';
+      countdown.textContent = config.countdownDoneLabel || 'Event day';
       return;
     }
     const days = Math.floor(remaining / 86400000);
@@ -316,7 +344,7 @@ function initEventCampaign() {
   updateCountdown();
   if (config.previewMode !== true) window.setInterval(updateCountdown, 30000);
 
-  const boundaries = [config.startsAt, config.endsAt]
+  const boundaries = [config.startsAt, config.endsAt, ...(config.phases || []).map((phase) => phase.startsAt)]
     .map((value) => Date.parse(value))
     .filter((value) => Number.isFinite(value) && value > now)
     .sort((a, b) => a - b);

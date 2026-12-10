@@ -146,8 +146,8 @@
         <canvas id="hero-canvas" aria-hidden="true"></canvas>
         <div class="texture-screen" aria-hidden="true"></div>
         <picture class="event-takeover-artwork" aria-hidden="true">
-          <source id="event-takeover-artwork-mobile" media="(max-width: 700px)" />
-          <img id="event-takeover-artwork" alt="" width="1672" height="941" decoding="async" />
+          <source id="event-takeover-artwork-mobile" media="(max-width: 700px)" srcset="images/events/festive-season-scene-mobile.webp" />
+          <img id="event-takeover-artwork" src="images/events/festive-season-scene.webp" alt="" width="1672" height="941" decoding="async" />
         </picture>
         <div class="hero-shell">
           <div class="hero-grid">
@@ -180,21 +180,21 @@
                 <img src="images/pacific-business-park-logo-cutout.webp" alt="Pacific Business Park" width="1254" height="1254" />
                 <span id="event-takeover-venue">Pacific Business Park</span>
               </div>
-          <p class="event-takeover-kicker">Illustrative preview · no event announced</p>
-              <h1 id="event-takeover-title"><span>Centre</span><span>event</span></h1>
-              <p class="event-takeover-intro" id="event-takeover-description">Event details will appear here when a verified campaign is scheduled.</p>
+              <p class="event-takeover-kicker"></p>
+              <h1 id="event-takeover-title"></h1>
+              <p class="event-takeover-intro" id="event-takeover-description"></p>
               <div class="event-takeover-facts">
-                <span><i data-lucide="calendar-days"></i><strong id="event-takeover-date">Date to be announced</strong></span>
-                <span><i data-lucide="clock-3"></i><strong id="event-takeover-time">Time to be announced</strong></span>
-                <span><i data-lucide="ticket-check"></i><strong id="event-takeover-admission">Details to be announced</strong></span>
+                <span><i data-lucide="calendar-days"></i><strong id="event-takeover-date"></strong></span>
+                <span><i data-lucide="clock-3"></i><strong id="event-takeover-time"></strong></span>
+                <span><i data-lucide="ticket-check"></i><strong id="event-takeover-admission"></strong></span>
               </div>
               <div class="event-countdown" aria-live="polite">
-                <span class="event-countdown-label">Event starts in</span>
-                <strong id="event-countdown">--</strong>
-                <small>Campaign schedule</small>
+                <span class="event-countdown-label">New Year in</span>
+                <strong id="event-countdown"></strong>
+                <small>Automatic event mode</small>
               </div>
               <div class="event-takeover-actions">
-                <a class="button event-primary-action" href="#events"><span>See event details</span><i data-lucide="arrow-down-right"></i></a>
+                <a class="button event-primary-action" href="#events"><span>See what’s on</span><i data-lucide="arrow-down-right"></i></a>
                 <a class="button event-secondary-action" id="event-takeover-directions" href="https://www.google.com/maps/search/?api=1&amp;query=1E+Jakes+Gerwel+Drive,+Cape+Town" target="_blank" rel="noopener noreferrer"><i data-lucide="map-pin"></i><span>Get directions</span></a>
               </div>
             </div>
@@ -349,10 +349,12 @@
           <source
             id="event-campaign-artwork-mobile"
             media="(max-width: 700px)"
+            srcset="images/events/festive-season-scene-mobile.webp"
           />
           <img
             class="event-campaign-scene"
             id="event-campaign-artwork"
+            src="images/events/festive-season-scene.webp"
             alt=""
             width="1672"
             height="941"
@@ -362,30 +364,26 @@
         </picture>
 
         <div class="section-shell event-campaign-native" data-reveal>
-          <p class="event-campaign-script" id="event-campaign-eyebrow">At the park</p>
+          <p class="event-campaign-script" id="event-campaign-eyebrow"></p>
           <p class="event-campaign-venue" id="event-campaign-venue">Pacific Business Park</p>
-          <h2 id="event-campaign-title"><span>Centre</span><span>Event</span></h2>
+          <h2 id="event-campaign-title"></h2>
 
-          <p class="event-campaign-description" id="event-campaign-description">
-            Verified event details will appear here when the next activation is announced.
-          </p>
+          <p class="event-campaign-description" id="event-campaign-description"></p>
 
           <div class="event-campaign-facts" aria-label="Event date, time, and admission">
-            <span><i data-lucide="calendar-days"></i><strong id="event-campaign-date">Date to be announced</strong></span>
-            <span><i data-lucide="clock-3"></i><strong id="event-campaign-time">Time to be announced</strong></span>
-            <span><i data-lucide="ticket-check"></i><strong id="event-campaign-admission">Details to be announced</strong></span>
+            <span><i data-lucide="calendar-days"></i><strong id="event-campaign-date"></strong></span>
+            <span><i data-lucide="clock-3"></i><strong id="event-campaign-time"></strong></span>
+            <span><i data-lucide="ticket-check"></i><strong id="event-campaign-admission"></strong></span>
           </div>
 
-          <p class="event-campaign-note" id="event-campaign-note">
-            Follow the official centre channels for current announcements.
-          </p>
+          <p class="event-campaign-note" id="event-campaign-note"></p>
 
           <div class="event-campaign-actions">
             <a id="event-campaign-directions" href="https://www.google.com/maps/search/?api=1&amp;query=1E+Jakes+Gerwel+Drive,+Cape+Town" target="_blank" rel="noopener noreferrer">
               <i data-lucide="map-pin"></i><span>Get directions</span>
             </a>
             <a id="event-campaign-instagram" href="https://www.instagram.com/pacific_business_park/" target="_blank" rel="noopener noreferrer">
-              <i data-lucide="instagram"></i><span>Centre updates</span>
+              <i data-lucide="instagram"></i><span>Follow on Instagram</span>
             </a>
           </div>
         </div>
